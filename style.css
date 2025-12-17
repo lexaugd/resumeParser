@@ -1,0 +1,391 @@
+/* ============================================
+   RESUME STYLE SHEET - GLOBALIZED PARAMETERS
+   ============================================
+   
+   HOW TO MAINTAIN THIS RESUME:
+   
+   1. UPDATE CONTENT:
+      - Edit resume.html to change text, bullets, etc.
+   
+   2. ADJUST SPACING (to make resume longer/shorter):
+      - Modify spacing variables below (margins, padding)
+      - All measurements in one place!
+   
+   3. CHANGE FONT SIZES:
+      - Modify font-size variables below
+      - Consistent sizing throughout
+   
+   4. REGENERATE PDF:
+      - Run: node export.js
+      - PDF created as resume.pdf
+   
+   TIPS FOR ONE-PAGE FIT:
+   - Increase spacing: Edit --margin-* and --padding-* values
+   - Decrease spacing: Make values smaller
+   - Adjust fonts: Change --font-size-* values
+   - Print settings: Modify --*-print variables
+   
+   ============================================ */
+
+/* ============================================
+   CSS VARIABLES - EASY MAINTENANCE
+   ============================================ */
+:root {
+  /* === COLORS === */
+  --color-text: #000;
+  --color-text-muted: #333;
+  --color-background: #f5f5f5;
+  --color-paper: #fff;
+  --color-border: #d1d5db;
+  
+  /* === FONTS === */
+  --font-family: Arial, Helvetica, sans-serif;
+  --font-size-base: 10pt;
+  
+  /* Header Sizes */
+  --font-size-name: 26pt;
+  --font-size-subtitle: 10.5pt;
+  --font-size-contact: 8.5pt;
+  
+  /* Section Sizes */
+  --font-size-section-header: 11pt;
+  --font-size-job-title: 10.5pt;
+  --font-size-job-company: 9.5pt;
+  --font-size-job-bullets: 10pt;
+  --font-size-project-title: 10pt;
+  --font-size-project-bullets: 9.5pt;
+  --font-size-tech-stack: 10pt;
+  --font-size-personal: 10pt;
+  --font-size-education-degree: 10pt;
+  --font-size-education-school: 9.5pt;
+  --font-size-education-details: 9pt;
+  
+  /* === LINE HEIGHTS === */
+  --line-height-base: 1.4;
+  --line-height-tight: 1.35;
+  --line-height-looser: 1.45;
+  
+  /* === SPACING - Screen === */
+  --padding-page: 20px;
+  --padding-container: 12mm 14mm;
+  
+  /* Header Spacing */
+  --margin-header-bottom: 14px;
+  --padding-header-bottom: 10px;
+  --margin-name-bottom: 3px;
+  --margin-subtitle-bottom: 6px;
+  --margin-contact-sides: 6px;
+  
+  /* Section Spacing */
+  --margin-section-bottom: 14px;
+  --margin-section-header-bottom: 7px;
+  --padding-section-header-bottom: 3px;
+  --margin-job-bottom: 8px;
+  --margin-job-header-bottom: 10px;
+  
+  /* List Spacing */
+  --margin-bullet-left: 16px;
+  --margin-bullet-bottom: 2px;
+  --margin-personal-bullet-bottom: 3px;
+  
+  /* Grid Spacing */
+  --gap-projects-grid: 12px;
+  --gap-education-grid: 15px;
+  --margin-grid-top: 6px;
+  --margin-project-title-bottom: 4px;
+  --margin-education-degree-bottom: 2px;
+  --margin-education-school-bottom: 2px;
+  
+  /* === BORDERS === */
+  --border-width-header: 1px;
+  --border-width-section: 1px;
+  
+  /* === PRINT OVERRIDES === */
+  --padding-container-print: 10mm 12mm;
+  --margin-section-bottom-print: 10px;
+  --margin-section-header-bottom-print: 5px;
+  --font-size-section-header-print: 10.5pt;
+  --margin-bullet-bottom-print: 1px;
+  --line-height-print: 1.25;
+}
+
+/* CSS Reset and Base Styles */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  font-size: 16px;
+}
+
+body {
+  font-family: var(--font-family);
+  font-size: var(--font-size-base);
+  line-height: var(--line-height-base);
+  color: var(--color-text);
+  background: var(--color-background);
+  padding: var(--padding-page);
+}
+
+/* Resume Container */
+.resume {
+  max-width: 210mm;
+  margin: 0 auto;
+  background: var(--color-paper);
+  padding: var(--padding-container);
+  box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+/* Header Styles */
+.header {
+  text-align: center;
+  margin-bottom: var(--margin-header-bottom);
+  padding-bottom: var(--padding-header-bottom);
+  border-bottom: var(--border-width-header) solid var(--color-border);
+}
+
+.header h1 {
+  font-size: var(--font-size-name);
+  font-weight: bold;
+  margin-bottom: var(--margin-name-bottom);
+  letter-spacing: 0.5px;
+}
+
+.header .subtitle {
+  font-size: var(--font-size-subtitle);
+  margin-bottom: var(--margin-subtitle-bottom);
+  color: var(--color-text-muted);
+}
+
+.header .contact-line {
+  font-size: var(--font-size-contact);
+  color: var(--color-text);
+}
+
+.header .contact-line span {
+  margin: 0 var(--margin-contact-sides);
+}
+
+.header .contact-line span:first-child {
+  margin-left: 0;
+}
+
+.header .contact-line a {
+  color: var(--color-text);
+  text-decoration: none;
+}
+
+/* Section Styles */
+.section {
+  margin-bottom: var(--margin-section-bottom);
+}
+
+.section h2 {
+  font-size: var(--font-size-section-header);
+  font-weight: bold;
+  text-transform: uppercase;
+  margin-bottom: var(--margin-section-header-bottom);
+  padding-bottom: var(--padding-section-header-bottom);
+  border-bottom: var(--border-width-section) solid var(--color-border);
+  letter-spacing: 0.5px;
+}
+
+.section p {
+  margin-bottom: var(--margin-section-header-bottom);
+  text-align: justify;
+}
+
+/* Job Styles */
+.job {
+  margin-bottom: var(--margin-job-bottom);
+}
+
+.job-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  margin-bottom: var(--margin-job-header-bottom);
+}
+
+.job-title {
+  font-weight: bold;
+  font-size: var(--font-size-job-title);
+}
+
+.company {
+  font-size: var(--font-size-job-company);
+  color: var(--color-text-muted);
+}
+
+.job-dates {
+  font-size: var(--font-size-job-company);
+  color: var(--color-text-muted);
+  text-align: right;
+  white-space: nowrap;
+}
+
+.job-bullets {
+  margin-left: var(--margin-bullet-left);
+  list-style-type: disc;
+}
+
+.job-bullets li {
+  margin-bottom: var(--margin-bullet-bottom);
+  line-height: var(--line-height-tight);
+  font-size: var(--font-size-job-bullets);
+}
+
+/* Projects Grid (2-column) */
+.projects-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-projects-grid);
+  margin-top: var(--margin-grid-top);
+}
+
+.project-box h3 {
+  font-size: var(--font-size-project-title);
+  font-weight: bold;
+  margin-bottom: var(--margin-project-title-bottom);
+}
+
+.project-box ul {
+  margin-left: var(--margin-bullet-left);
+  list-style-type: disc;
+}
+
+.project-box ul li {
+  margin-bottom: var(--margin-bullet-bottom);
+  line-height: var(--line-height-tight);
+  font-size: var(--font-size-project-bullets);
+}
+
+/* Tech Stack */
+.tech-stack-line {
+  font-size: var(--font-size-tech-stack);
+  line-height: var(--line-height-looser);
+}
+
+.tech-stack-line strong {
+  margin-right: 3px;
+}
+
+/* Single Column Lists (Strategic Re-Architecture, Personal Projects) */
+.single-column-list {
+  margin-left: var(--margin-bullet-left);
+  list-style-type: disc;
+}
+
+.single-column-list li {
+  margin-bottom: var(--margin-personal-bullet-bottom);
+  line-height: var(--line-height-tight);
+  font-size: var(--font-size-personal);
+}
+
+.single-column-list strong {
+  font-weight: bold;
+}
+
+/* Personal Projects */
+.personal-projects {
+  margin-left: var(--margin-bullet-left);
+  list-style-type: disc;
+}
+
+.personal-projects li {
+  margin-bottom: var(--margin-personal-bullet-bottom);
+  line-height: var(--line-height-tight);
+  font-size: var(--font-size-personal);
+}
+
+.personal-projects strong {
+  font-weight: bold;
+}
+
+/* Education Grid (2-column) */
+.education-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--gap-education-grid);
+  margin-top: var(--margin-grid-top);
+}
+
+.education-box .degree {
+  font-weight: bold;
+  font-size: var(--font-size-education-degree);
+  margin-bottom: var(--margin-education-degree-bottom);
+}
+
+.education-box .school {
+  font-size: var(--font-size-education-school);
+  margin-bottom: var(--margin-education-school-bottom);
+}
+
+.education-box .education-details {
+  font-size: var(--font-size-education-details);
+  color: var(--color-text-muted);
+  line-height: var(--line-height-tight);
+}
+
+/* Print Styles */
+@media print {
+  body {
+    background: var(--color-paper);
+    padding: 0;
+  }
+
+  .resume {
+    max-width: 100%;
+    margin: 0;
+    padding: var(--padding-container-print);
+    box-shadow: none;
+  }
+
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  /* Tighter spacing for print */
+  .section {
+    margin-bottom: var(--margin-section-bottom-print);
+  }
+
+  .section h2 {
+    margin-bottom: var(--margin-section-header-bottom-print);
+    font-size: var(--font-size-section-header-print);
+  }
+
+  .job-bullets li {
+    margin-bottom: var(--margin-bullet-bottom-print);
+    line-height: var(--line-height-print);
+  }
+
+  .project-box ul li {
+    margin-bottom: var(--margin-bullet-bottom-print);
+    line-height: var(--line-height-print);
+  }
+
+  /* Prevent page breaks inside elements */
+  .section,
+  .job,
+  .project-box,
+  .education-box {
+    page-break-inside: avoid;
+  }
+
+  /* Ensure colors print correctly */
+  * {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+}
+
+/* Screen-only styles for better preview */
+@media screen {
+  .resume {
+    min-height: 297mm;
+  }
+}

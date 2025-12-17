@@ -1,0 +1,33 @@
+# Dependencies
+node_modules/
+node_modules.zip
+
+# Generated PDFs (output files)
+*.pdf
+
+# Old/archived files
+old/
+
+# Personal notes and interview prep
+about me
+
+# OS files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Logs
+*.log
+npm-debug.log*
+
